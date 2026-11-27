@@ -168,7 +168,7 @@
 <body class="dark">
 
   <header>
-    <div class="logo">bakchi</div>
+    <div class="logo">Bakchi</div>
     <nav>
       <a href="#o-mnie">O mnie</a>
       <a href="#portfolio">Portfolio</a>
@@ -180,8 +180,7 @@
   <section id="o-mnie">
     <h2>O mnie</h2>
     <div class="about-box">
-      <!-- Zmień avatar.png na dokładną nazwę swojego pliku z avatarem -->
-      <img src="avatar.png" alt="Avatar Bakchi" class="avatar">
+      <img src="Iconkantwittera1p.png" alt="Avatar Bakchi" class="avatar">
       <div>
         <h3>Cześć! Jestem Bakchi</h3>
         <p>Tworzę pixel art – stroje, potworki, itemy oraz animacje. Rozgość się i zobacz moje prace poniżej!</p>
@@ -192,7 +191,6 @@
   <section id="portfolio">
     <h2>Portfolio</h2>
     
-    <!-- Przyciski folderów -->
     <div class="tabs">
       <button class="tab-btn active" data-filter="wszystkie">Wszystkie</button>
       <button class="tab-btn" data-filter="stroje">Stroje</button>
@@ -202,22 +200,27 @@
     </div>
 
     <div class="gallery">
-      <!-- W data-category wpisujesz: stroje, potworki, arty lub inne -->
-      <div class="art-card" data-category="stroje">
-        <img src="Merychristmas.gif" alt="Merychristmas">
-      </div>
-      <div class="art-card" data-category="stroje">
-        <img src="PixelpartyDJ1x.gif" alt="PixelpartyDJ1x">
-      </div>
+      <!-- ARTY -->
+      <div class="art-card" data-category="arty"><img src="Merychristmas.gif" alt="Merychristmas"></div>
+      <div class="art-card" data-category="arty"><img src="PixelpartyDJ1x.gif" alt="PixelpartyDJ1x"></div>
+
+      <!-- STROJE -->
+      <div class="art-card" data-category="stroje"><img src="Urfwick01prourf.gif" alt="Urfwick01prourf"></div>
+      <div class="art-card" data-category="stroje"><img src="assasinBld2.gif" alt="assasinBld2"></div>
+      <div class="art-card" data-category="stroje"><img src="assasinBlm1.gif" alt="assasinBlm1"></div>
+      <div class="art-card" data-category="stroje"><img src="emeraldwarrior1p.gif" alt="emeraldwarrior1p"></div>
+      <div class="art-card" data-category="stroje"><img src="icebear1p.gif" alt="icebear1p"></div>
+      <div class="art-card" data-category="stroje"><img src="koboldTP0001.gif" alt="koboldTP0001"></div>
+      <div class="art-card" data-category="stroje"><img src="lightknight1p.gif" alt="lightknight1p"></div>
+      <div class="art-card" data-category="stroje"><img src="paldef1p.gif" alt="paldef1p"></div>
     </div>
   </section>
 
   <section id="kontakt">
     <h2>Kontakt</h2>
     <div class="contact-box">
-      <p>💬 Discord:Bakchi #7445 <strong>twój_discord</strong></p>
-      <p>⚔️ Margonem:https://www.margonem.pl/profile/view,2119227#char_1630801,jaruna <a href="https://margonem.pl" target="_blank">Zobacz mój profil</a></p>
-       <p>💬 Linki:https://linktr.ee/Bakchi007 #7445 <strong>twój_discord</strong></p>
+      <p>💬 Discord: <strong>twój_discord</strong></p>
+      <p>⚔️ Margonem: <a href="https://margonem.pl" target="_blank">Zobacz mój profil</a></p>
     </div>
   </section>
 
@@ -226,14 +229,12 @@
   </div>
 
   <script>
-    // Tryb ciemny / jasny
     const btn = document.getElementById('theme-btn');
     btn.onclick = () => {
       document.body.classList.toggle('dark');
       btn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
     };
 
-    // Filtrowanie folderów
     const tabBtns = document.querySelectorAll('.tab-btn');
     const cards = document.querySelectorAll('.art-card');
 
@@ -253,7 +254,6 @@
       };
     });
 
-    // Powiększanie obrazków
     document.querySelectorAll('.art-card img').forEach(img => {
       img.onclick = () => {
         document.getElementById('lightbox-img').src = img.src;
