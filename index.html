@@ -1,0 +1,154 @@
+html
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>bakchi | Portfolio</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a1a;
+      --card: #f4f4f6;
+      --accent: #6c5ce7;
+    }
+    body.dark {
+      --bg: #121212;
+      --text: #f0f0f0;
+      --card: #1e1e24;
+      --accent: #a29bfe;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.2s, color 0.2s;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(128,128,128,0.2);
+      margin-bottom: 40px;
+    }
+    nav { display: flex; gap: 20px; align-items: center; }
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--accent); }
+    #theme-btn {
+      background: none;
+      border: 1px solid rgba(128,128,128,0.3);
+      border-radius: 8px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    section { margin-bottom: 50px; }
+    h2 { margin-bottom: 16px; font-size: 1.5rem; }
+    .box {
+      background: var(--card);
+      padding: 24px;
+      border-radius: 16px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .art-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 220px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .art-card:hover { transform: scale(1.03); }
+    .art-card img {
+      max-width: 100%;
+      max-height: 200px;
+      image-rendering: pixelated;
+    }
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+    }
+    #lightbox img {
+      min-width: 200px;
+      max-width: 85%;
+      max-height: 85%;
+      image-rendering: pixelated;
+    }
+  </style>
+</head>
+<body class="dark">
+
+  <header>
+    <strong>bakchi</strong>
+    <nav>
+      <a href="#o-mnie">O mnie</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#kontakt">Kontakt</a>
+      <button id="theme-btn" title="Zmień motyw">☀️</button>
+    </nav>
+  </header>
+
+  <section id="o-mnie">
+    <h2>O mnie</h2>
+    <div class="box">
+      <p>Cześć! Jestem <strong>bakchi</strong>. Tworzę pixel art i animacje.</p>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <h2>Portfolio</h2>
+    <div class="gallery">
+      <div class="art-card"><img src="Merychristmas.gif" alt="Merychristmas"></div>
+      <div class="art-card"><img src="PixelpartyDJ1x.gif" alt="PixelpartyDJ1x"></div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <h2>Kontakt</h2>
+    <div class="box">
+      <p>Tutaj wpisz swój Discord lub inny kontakt.</p>
+    </div>
+  </section>
+
+  <div id="lightbox" onclick="this.style.display='none'">
+    <img id="lightbox-img" src="" alt="Powiększenie">
+  </div>
+
+  <script>
+    const btn = document.getElementById('theme-btn');
+    btn.onclick = () => {
+      document.body.classList.toggle('dark');
+      btn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+    };
+    document.querySelectorAll('.art-card img').forEach(img => {
+      img.onclick = () => {
+        document.getElementById('lightbox-img').src = img.src;
+        document.getElementById('lightbox').style.display = 'flex';
+      };
+    });
+  </script>
+
+</body>
+</html>
